@@ -22,6 +22,7 @@ htmlcov/
 # Sphinx documentation build
 doc/_build/
 doc/.jupyter_cache/
+doc/downloads/
 
 # IDE & OS
 .vscode/

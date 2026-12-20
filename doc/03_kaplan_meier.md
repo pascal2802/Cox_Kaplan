@@ -12,6 +12,21 @@ kernelspec:
 
 # 3. L'Estimateur de Kaplan-Meier & Formule de Greenwood
 
+::::{grid} 2
+:gutter: 2
+:class-container: mb-4
+
+:::{grid-item-card} 📓 Jupyter Notebook
+:text-align: center
+{download}`Télécharger 03_kaplan_meier.ipynb <downloads/notebooks/03_kaplan_meier.ipynb>`
+:::
+
+:::{grid-item-card} 🐍 Script Python
+:text-align: center
+{download}`Télécharger 03_kaplan_meier.py <downloads/scripts/03_kaplan_meier.py>`
+:::
+::::
+
 L'estimateur de **Kaplan-Meier** (1958), ou estimateur du produit limite (*product-limit estimator*), est la méthode non paramétrique de référence pour estimer la fonction de survie $S(t)$ en présence de censure à droite.
 
 ---

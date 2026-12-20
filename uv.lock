@@ -951,6 +951,7 @@ dev = [
 docs = [
     { name = "furo" },
     { name = "ipywidgets" },
+    { name = "jupytext" },
     { name = "myst-nb" },
     { name = "sphinx", version = "8.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
@@ -965,6 +966,7 @@ docs = [
 requires-dist = [
     { name = "furo", marker = "extra == 'docs'", specifier = ">=2024.1.29" },
     { name = "ipywidgets", marker = "extra == 'docs'", specifier = ">=8.0.0" },
+    { name = "jupytext", marker = "extra == 'docs'", specifier = ">=1.19.8" },
     { name = "lifelines", specifier = ">=0.28.0" },
     { name = "matplotlib", specifier = ">=3.7.0" },
     { name = "myst-nb", marker = "extra == 'docs'", specifier = ">=1.1.0" },
@@ -1686,6 +1688,24 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/21/8b/e739cf9066ad5037a2d4b0a403f06da374fdccb9748221661c8b492d3dbc/jupyterlab_widgets-3.0.17.tar.gz", hash = "sha256:6e61fe21ca8a66039180a5cc52a433e07279d2fee79c8be963e00d55193f17a8", size = 213919, upload-time = "2026-08-18T08:52:17.511Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/33/ef/6d27fc118f58cb24886da413545a7efb0853d405fddbfd8b2d9ac09fbed4/jupyterlab_widgets-3.0.17-py3-none-any.whl", hash = "sha256:40ac1e9955acf116c4d995d9bfa082d86ad9ec6d91c4f134827cf5e0a5eb75e0", size = 217292, upload-time = "2026-08-18T08:52:15.47Z" },
+]
+
+[[package]]
+name = "jupytext"
+version = "1.19.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "markdown-it-py", version = "3.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "markdown-it-py", version = "4.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "mdit-py-plugins" },
+    { name = "nbformat" },
+    { name = "packaging" },
+    { name = "pyyaml" },
+    { name = "tomli", marker = "python_full_version < '3.11'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/56/d9/fd8050d6a8a0a7ddbbfe4eba46fa82328ca40f751ddb4834aaa8472c13e0/jupytext-1.19.8.tar.gz", hash = "sha256:ba399ad73f3e25800852c58c70abebf97f1ff3d737a7a967e52724ca2fc73716", size = 4621599, upload-time = "2026-12-06T20:44:15.753Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/af/31/fa69357e2409ecc9b25ef1de08b4ec6e4243d8a5a73c89a95fd5f8d04c88/jupytext-1.19.8-py3-none-any.whl", hash = "sha256:b79a6d27cb865a10a8301745cd8bafe97efd8f7e2bd06f05598ec10d805ab13b", size = 234140, upload-time = "2026-12-06T20:44:14.124Z" },
 ]
 
 [[package]]

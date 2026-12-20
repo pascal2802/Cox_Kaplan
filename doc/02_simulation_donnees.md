@@ -12,6 +12,21 @@ kernelspec:
 
 # 2. Simulation de Données Synthétiques Justifiées
 
+::::{grid} 2
+:gutter: 2
+:class-container: mb-4
+
+:::{grid-item-card} 📓 Jupyter Notebook
+:text-align: center
+{download}`Télécharger 02_simulation_donnees.ipynb <downloads/notebooks/02_simulation_donnees.ipynb>`
+:::
+
+:::{grid-item-card} 🐍 Script Python
+:text-align: center
+{download}`Télécharger 02_simulation_donnees.py <downloads/scripts/02_simulation_donnees.py>`
+:::
+::::
+
 Pour enseigner et valider empiriquement des modèles statistiques, il est primordial de disposer de données où la **vérité terrain** (*ground truth*) est rigoureusement connue.
 
 ---

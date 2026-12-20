@@ -12,6 +12,21 @@ kernelspec:
 
 # 4. Modèle de Cox, Vraisemblance Partielle & Hazard Ratio
 
+::::{grid} 2
+:gutter: 2
+:class-container: mb-4
+
+:::{grid-item-card} 📓 Jupyter Notebook
+:text-align: center
+{download}`Télécharger 04_cox_hazard_ratio.ipynb <downloads/notebooks/04_cox_hazard_ratio.ipynb>`
+:::
+
+:::{grid-item-card} 🐍 Script Python
+:text-align: center
+{download}`Télécharger 04_cox_hazard_ratio.py <downloads/scripts/04_cox_hazard_ratio.py>`
+:::
+::::
+
 Tandis que Kaplan-Meier permet de comparer des groupes discrets de façon univariée, le **modèle à risques proportionnels de Cox** (1972) est un modèle de régression semi-paramétrique multivarié permettant d'estimer l'effet simultané de plusieurs covariables continues et catégorielles.
 
 ---

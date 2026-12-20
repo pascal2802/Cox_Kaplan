@@ -12,6 +12,21 @@ kernelspec:
 
 # 5. Validation Croisée : From-Scratch vs. Lifelines
 
+::::{grid} 2
+:gutter: 2
+:class-container: mb-4
+
+:::{grid-item-card} 📓 Jupyter Notebook
+:text-align: center
+{download}`Télécharger 05_validation_croisee.ipynb <downloads/notebooks/05_validation_croisee.ipynb>`
+:::
+
+:::{grid-item-card} 🐍 Script Python
+:text-align: center
+{download}`Télécharger 05_validation_croisee.py <downloads/scripts/05_validation_croisee.py>`
+:::
+::::
+
 L'un des piliers de ce dépôt pédagogique est de **prouver mathématiquement et numériquement** que notre implémentation "from scratch" produit exactement les mêmes estimations que la bibliothèque de référence [`lifelines`](https://lifelines.readthedocs.io/).
 
 ---

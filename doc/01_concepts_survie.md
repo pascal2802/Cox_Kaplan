@@ -12,6 +12,21 @@ kernelspec:
 
 # 1. Fondements de l'Analyse de Survie
 
+::::{grid} 2
+:gutter: 2
+:class-container: mb-4
+
+:::{grid-item-card} 📓 Jupyter Notebook
+:text-align: center
+{download}`Télécharger 01_concepts_survie.ipynb <downloads/notebooks/01_concepts_survie.ipynb>`
+:::
+
+:::{grid-item-card} 🐍 Script Python
+:text-align: center
+{download}`Télécharger 01_concepts_survie.py <downloads/scripts/01_concepts_survie.py>`
+:::
+::::
+
 L'**analyse de survie** (*Survival Analysis* ou *Time-to-Event Analysis*) s'intéresse au temps écoulé jusqu'à la survenue d'un événement d'intérêt :
 - **En santé** : guérison, récidive tumorale, décès, sortie d'hôpital.
 - **En ingénierie / industrie** : rupture mécanique, défaillance d'un composant électronique, arrêt imprévu d'une ligne de production.

@@ -79,4 +79,55 @@ napoleon_include_init_with_doc = True
 
 # Templates et exclusions
 templates_path = ["_templates"]
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", ".jupyter_cache"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    ".jupyter_cache",
+    "downloads",
+]
+
+
+# Hook Sphinx : Génération automatique des scripts et notebooks lors du build
+def generate_downloadable_artifacts(app):
+    """Génère automatiquement les notebooks .ipynb et scripts .py à partir des fichiers .md."""
+    from pathlib import Path
+
+    import jupytext
+
+    doc_dir = Path(app.confdir)
+    downloads_dir = doc_dir / "downloads"
+    nb_dir = downloads_dir / "notebooks"
+    py_dir = downloads_dir / "scripts"
+
+    nb_dir.mkdir(parents=True, exist_ok=True)
+    py_dir.mkdir(parents=True, exist_ok=True)
+
+    chapters = [
+        "01_concepts_survie.md",
+        "02_simulation_donnees.md",
+        "03_kaplan_meier.md",
+        "04_cox_hazard_ratio.md",
+        "05_validation_croisee.md",
+    ]
+
+    for filename in chapters:
+        md_path = doc_dir / filename
+        if not md_path.exists():
+            continue
+
+        stem = md_path.stem
+        nb = jupytext.read(md_path)
+
+        # 1. Génération du Jupyter Notebook (.ipynb)
+        ipynb_target = nb_dir / f"{stem}.ipynb"
+        jupytext.write(nb, ipynb_target, fmt="notebook")
+
+        # 2. Génération du Script Python exécutable (.py)
+        py_target = py_dir / f"{stem}.py"
+        jupytext.write(nb, py_target, fmt="py:percent")
+
+
+def setup(app):
+    """Enregistre les hooks d'événements Sphinx."""
+    app.connect("builder-inited", generate_downloadable_artifacts)

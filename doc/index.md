@@ -48,6 +48,20 @@ Suivi en banc d'essai de la durée de vie de roulements de **turbopompes** soumi
 
 ---
 
+## 📥 Téléchargements : Notebooks Jupyter & Scripts Python
+
+Tous les chapitres de ce guide peuvent être exécutés de manière autonome sous forme de **Jupyter Notebooks** (`.ipynb`) ou de **scripts Python** (`.py`) générés automatiquement à la compilation de la documentation :
+
+| Chapitre Didactique | Notebook Jupyter | Script Python |
+| :--- | :---: | :---: |
+| **1. Fondements de l'Analyse de Survie** | {download}`01_concepts_survie.ipynb <downloads/notebooks/01_concepts_survie.ipynb>` | {download}`01_concepts_survie.py <downloads/scripts/01_concepts_survie.py>` |
+| **2. Simulation de Données Synthétiques** | {download}`02_simulation_donnees.ipynb <downloads/notebooks/02_simulation_donnees.ipynb>` | {download}`02_simulation_donnees.py <downloads/scripts/02_simulation_donnees.py>` |
+| **3. Kaplan-Meier & Formule de Greenwood** | {download}`03_kaplan_meier.ipynb <downloads/notebooks/03_kaplan_meier.ipynb>` | {download}`03_kaplan_meier.py <downloads/scripts/03_kaplan_meier.py>` |
+| **4. Modèle de Cox & Hazard Ratio** | {download}`04_cox_hazard_ratio.ipynb <downloads/notebooks/04_cox_hazard_ratio.ipynb>` | {download}`04_cox_hazard_ratio.py <downloads/scripts/04_cox_hazard_ratio.py>` |
+| **5. Validation Croisée vs Lifelines** | {download}`05_validation_croisee.ipynb <downloads/notebooks/05_validation_croisee.ipynb>` | {download}`05_validation_croisee.py <downloads/scripts/05_validation_croisee.py>` |
+
+---
+
 ## Installation et Utilisation Rapide avec `uv`
 
 Ce projet est orchestré par **`uv`**, garantissant des environnements reproductibles et ultra-rapides :
