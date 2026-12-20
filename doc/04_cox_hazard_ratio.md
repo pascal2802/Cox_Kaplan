@@ -19,7 +19,10 @@ Tandis que Kaplan-Meier permet de comparer des groupes discrets de façon univar
 ## Formulation Mathématique du Modèle
 
 Le taux de risque instantané d'un sujet muni du vecteur de covariables $X = (X_1, \dots, X_p)$ est :
-$$\lambda(t \mid X) = \lambda_0(t) \exp\left(\sum_{j=1}^p X_j \beta_j\right) = \lambda_0(t) \exp(X\beta)$$
+
+$$
+\lambda(t \mid X) = \lambda_0(t) \exp\left(\sum_{j=1}^p X_j \beta_j\right) = \lambda_0(t) \exp(X\beta)
+$$
 
 où :
 - $\lambda_0(t)$ est le **risque de base non paramétrique** (*baseline hazard*), commun à tous les sujets lorsque $X = 0$.
@@ -27,7 +30,10 @@ où :
 
 ### L'Hypothèse des Risques Proportionnels (PH Assumption)
 Pour deux individus $A$ et $B$ caractérisés par $X_A$ et $X_B$ :
-$$\frac{\lambda(t \mid X_A)}{\lambda(t \mid X_B)} = \frac{\lambda_0(t) \exp(X_A \beta)}{\lambda_0(t) \exp(X_B \beta)} = \exp\left( (X_A - X_B)\beta \right)$$
+
+$$
+\frac{\lambda(t \mid X_A)}{\lambda(t \mid X_B)} = \frac{\lambda_0(t) \exp(X_A \beta)}{\lambda_0(t) \exp(X_B \beta)} = \exp\left( (X_A - X_B)\beta \right)
+$$
 
 Le ratio des risques instantanés est **indépendant du temps $t$** : c'est le **Hazard Ratio (HR)**.
 
@@ -44,12 +50,18 @@ Le ratio des risques instantanés est **indépendant du temps $t$** : c'est le *
 Le tour de force de David Cox consiste à éliminer le paramètre fonctionnel infini-dimensionnel $\lambda_0(t)$ sans le modéliser, en considérant la probabilité conditionnelle qu'un sujet donné subisse l'événement parmi l'ensemble des sujets encore à risque.
 
 Pour des temps d'événements distincts ordonnés $t_1 < \dots < t_K$ avec ex æquo gérés par l'approximation de Breslow :
-$$L(\beta) = \prod_{k=1}^K \frac{\exp(s_k \beta)}{\left( \sum_{j \in R_k} \exp(X_j \beta) \right)^{d_k}}$$
+
+$$
+L(\beta) = \prod_{k=1}^K \frac{\exp(s_k \beta)}{\left( \sum_{j \in R_k} \exp(X_j \beta) \right)^{d_k}}
+$$
 
 où $R_k = \{j : Y_j \ge t_k\}$ est l'ensemble à risque, et $s_k = \sum_{i \in D_k} X_i$ est la somme des covariables des $d_k$ défaillances observées à $t_k$.
 
 En passant au logarithme :
-$$\ell(\beta) = \sum_{k=1}^K \left[ s_k \beta - d_k \log \left( \sum_{j \in R_k} \exp(X_j \beta) \right) \right]$$
+
+$$
+\ell(\beta) = \sum_{k=1}^K \left[ s_k \beta - d_k \log \left( \sum_{j \in R_k} \exp(X_j \beta) \right) \right]
+$$
 
 ---
 
@@ -58,14 +70,25 @@ $$\ell(\beta) = \sum_{k=1}^K \left[ s_k \beta - d_k \log \left( \sum_{j \in R_k}
 Pour trouver l'estimateur du maximum de vraisemblance partielle $\hat{\beta} = \arg\max \ell(\beta)$, nous calculons analytiquement :
 
 1. **Le vecteur score (gradient)** :
-   $$U(\beta) = \nabla \ell(\beta) = \sum_{k=1}^K \left( s_k - d_k \bar{X}(k, \beta) \right), \quad \text{avec } \bar{X}(k, \beta) = \frac{\sum_{j \in R_k} \exp(X_j \beta) X_j}{\sum_{j \in R_k} \exp(X_j \beta)}$$
+
+   $$
+   U(\beta) = \nabla \ell(\beta) = \sum_{k=1}^K \left( s_k - d_k \bar{X}(k, \beta) \right), \quad \text{avec } \bar{X}(k, \beta) = \frac{\sum_{j \in R_k} \exp(X_j \beta) X_j}{\sum_{j \in R_k} \exp(X_j \beta)}
+   $$
 
 2. **La matrice d'information observée (Hessienne négative)** :
-   $$I(\beta) = -\nabla^2 \ell(\beta) = \sum_{k=1}^K d_k V(k, \beta)$$
+
+   $$
+   I(\beta) = -\nabla^2 \ell(\beta) = \sum_{k=1}^K d_k V(k, \beta)
+   $$
+
    où $V(k, \beta)$ est la matrice de covariance pondérée des covariables dans l'ensemble à risque $R_k$.
 
 3. **Itération de Newton-Raphson** :
-   $$\beta^{(m+1)} = \beta^{(m)} + I(\beta^{(m)})^{-1} U(\beta^{(m)})$$
+
+   $$
+   \beta^{(m+1)} = \beta^{(m)} + I(\beta^{(m)})^{-1} U(\beta^{(m)})
+   $$
+
    L'algorithme converge quadratiquement en quelques itérations.
 
 ---
@@ -73,14 +96,32 @@ Pour trouver l'estimateur du maximum de vraisemblance partielle $\hat{\beta} = \
 ## Inférence Statistique : Intervalles de Confiance & Test de Wald
 
 - **Matrice de variance-covariance asymptotique** :
-  $$\widehat{\Sigma} = I(\hat{\beta})^{-1}$$
+
+  $$
+  \widehat{\Sigma} = I(\hat{\beta})^{-1}
+  $$
+
 - **Erreurs-types** :
-  $$\operatorname{SE}(\hat{\beta}_j) = \sqrt{\widehat{\Sigma}_{jj}}$$
+
+  $$
+  \operatorname{SE}(\hat{\beta}_j) = \sqrt{\widehat{\Sigma}_{jj}}
+  $$
+
 - **Hazard Ratio et son Intervalle de Confiance à 95%** :
-  $$\operatorname{HR}_j = \exp(\hat{\beta}_j)$$
-  $$\operatorname{IC}_{95\%}(\operatorname{HR}_j) = \left[ \exp\left(\hat{\beta}_j - 1.96 \cdot \operatorname{SE}(\hat{\beta}_j)\right), \; \exp\left(\hat{\beta}_j + 1.96 \cdot \operatorname{SE}(\hat{\beta}_j)\right) \right]$$
+
+  $$
+  \operatorname{HR}_j = \exp(\hat{\beta}_j)
+  $$
+
+  $$
+  \operatorname{IC}_{95\%}(\operatorname{HR}_j) = \left[ \exp\left(\hat{\beta}_j - 1.96 \cdot \operatorname{SE}(\hat{\beta}_j)\right), \; \exp\left(\hat{\beta}_j + 1.96 \cdot \operatorname{SE}(\hat{\beta}_j)\right) \right]
+  $$
+
 - **Test de Wald** :
-  $$z_j = \frac{\hat{\beta}_j}{\operatorname{SE}(\hat{\beta}_j)} \sim \mathcal{N}(0, 1) \text{ sous } H_0: \beta_j = 0$$
+
+  $$
+  z_j = \frac{\hat{\beta}_j}{\operatorname{SE}(\hat{\beta}_j)} \sim \mathcal{N}(0, 1) \text{ sous } H_0: \beta_j = 0
+  $$
 
 ---
 

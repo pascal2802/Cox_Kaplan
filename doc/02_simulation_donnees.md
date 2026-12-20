@@ -19,16 +19,28 @@ Pour enseigner et valider empiriquement des modèles statistiques, il est primor
 ## Fondement Théorique : Méthode d'Inversion de Bender et al. (2005)
 
 Sous le modèle à risques proportionnels de Cox :
-$$\lambda(t \mid X) = \lambda_0(t) \exp(X\beta)$$
+
+$$
+\lambda(t \mid X) = \lambda_0(t) \exp(X\beta)
+$$
 
 La fonction de hasard cumulé conditionnelle s'écrit :
-$$\Lambda(t \mid X) = \Lambda_0(t) \exp(X\beta)$$
+
+$$
+\Lambda(t \mid X) = \Lambda_0(t) \exp(X\beta)
+$$
 
 Par le théorème de la transformation intégrale de probabilité, si $T$ admet pour fonction de survie $S(t \mid X)$, alors $U = S(T \mid X) \sim \mathcal{U}(0, 1)$ :
-$$\exp\left(-\Lambda_0(T) \exp(X\beta)\right) = U \implies \Lambda_0(T) = -\frac{\log(U)}{\exp(X\beta)}$$
+
+$$
+\exp\left(-\Lambda_0(T) \exp(X\beta)\right) = U \implies \Lambda_0(T) = -\frac{\log(U)}{\exp(X\beta)}
+$$
 
 En inversant la fonction de hasard cumulé de base $\Lambda_0$ :
-$$T = \Lambda_0^{-1}\left( -\frac{\log(U)}{\exp(X\beta)} \right)$$
+
+$$
+T = \Lambda_0^{-1}\left( -\frac{\log(U)}{\exp(X\beta)} \right)
+$$
 
 ### Choix de la Loi de Base de Weibull
 Pour une loi de Weibull de paramètre d'échelle $\lambda > 0$ et de forme $\rho > 0$ :
@@ -36,7 +48,10 @@ Pour une loi de Weibull de paramètre d'échelle $\lambda > 0$ et de forme $\rho
 - $\Lambda_0(t) = \lambda t^\rho \implies \Lambda_0^{-1}(y) = \left( \frac{y}{\lambda} \right)^{1/\rho}$
 
 La formule exacte de simulation d'un temps d'événement théorique est donc :
-$$T = \left( -\frac{\log(U)}{\lambda \exp(X\beta)} \right)^{1/\rho}, \quad U \sim \mathcal{U}(0, 1)$$
+
+$$
+T = \left( -\frac{\log(U)}{\lambda \exp(X\beta)} \right)^{1/\rho}, \quad U \sim \mathcal{U}(0, 1)
+$$
 
 :::{tip}
 Cette méthode garantit que **l'hypothèse des risques proportionnels est exactement respectée** et que le vrai Hazard Ratio d'une covariable $k$ vaut rigoureusement $\operatorname{HR}_k = \exp(\beta_k)$.

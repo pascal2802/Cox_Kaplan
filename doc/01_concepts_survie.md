@@ -47,17 +47,30 @@ Tous les modèles standards (Kaplan-Meier, Cox) supposent que $T$ et $C$ sont **
 ## Les Trois Fonctions Fondamentales
 
 ### 1. La Fonction de Survie $S(t)$
+
 Elle représente la probabilité qu'un sujet survive au-delà du temps $t$ :
-$$S(t) = \mathbb{P}(T > t) = 1 - F(t) = \int_t^{+\infty} f(u) \, du$$
+
+$$
+S(t) = \mathbb{P}(T > t) = 1 - F(t) = \int_t^{+\infty} f(u) \, du
+$$
+
 Propriétés : $S(0) = 1$, $S(t)$ est décroissante, et $\lim_{t \to \infty} S(t) = 0$.
 
 ### 2. Le Taux de Risque Instantané $\lambda(t)$ (Hazard Function)
+
 Il mesure le taux instantané de survenue de l'événement par unité de temps, conditionnellement au fait d'avoir survécu jusqu'à l'instant $t$ :
-$$\lambda(t) = \lim_{\Delta t \to 0} \frac{\mathbb{P}(t \le T < t + \Delta t \mid T \ge t)}{\Delta t} = \frac{f(t)}{S(t)} = -\frac{S'(t)}{S(t)} = -\frac{d}{dt} \log S(t)$$
+
+$$
+\lambda(t) = \lim_{\Delta t \to 0} \frac{\mathbb{P}(t \le T < t + \Delta t \mid T \ge t)}{\Delta t} = \frac{f(t)}{S(t)} = -\frac{S'(t)}{S(t)} = -\frac{d}{dt} \log S(t)
+$$
 
 ### 3. Le Risque Cumulé $\Lambda(t)$ (Cumulative Hazard)
+
 Il s'obtient en intégrant le taux de hasard :
-$$\Lambda(t) = \int_0^t \lambda(u) \, du = -\log S(t) \iff S(t) = \exp(-\Lambda(t))$$
+
+$$
+\Lambda(t) = \int_0^t \lambda(u) \, du = -\log S(t) \iff S(t) = \exp(-\Lambda(t))
+$$
 
 ---
 

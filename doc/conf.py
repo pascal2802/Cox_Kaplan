@@ -40,6 +40,21 @@ nb_execution_mode = "auto"
 nb_execution_timeout = 90
 nb_execution_raise_on_error = True
 
+# Configuration MathJax
+mathjax_path = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+
+mathjax3_config = {
+    "tex": {
+        "inlineMath": [["\\(", "\\)"], ["$", "$"]],
+        "displayMath": [["\\[", "\\]"], ["$$", "$$"]],
+        "processEscapes": True,
+        "processEnvironments": True,
+    },
+    "options": {
+        "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area",
+    },
+}
+
 # Thème HTML Furo (moderne, mode sombre/clair, mise en page épurée)
 html_theme = "furo"
 html_title = "Cox & Kaplan-Meier : Guide Didactique"
