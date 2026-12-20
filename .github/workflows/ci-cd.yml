@@ -1,0 +1,97 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install uv
+      run: pip install uv
+
+    - name: Install dependencies
+      run: uv sync --all-extras
+
+    - name: Run linter
+      run: uv run ruff check .
+
+    - name: Run tests
+      run: uv run pytest tests/ -v
+
+  build-docs:
+    name: Build Documentation
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install uv
+      run: pip install uv
+
+    - name: Install dependencies
+      run: uv sync --all-extras
+
+    - name: Build documentation
+      run: uv run make -C doc html
+
+    - name: Upload documentation artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: documentation
+        path: doc/_build/html
+
+  deploy-docs:
+    name: Deploy Documentation
+    runs-on: ubuntu-latest
+    needs: build-docs
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+
+    steps:
+    - name: Checkout GitHub Pages repository
+      uses: actions/checkout@v4
+      with:
+        repository: pascal2802/pascal2802.github.io
+        path: gh-pages
+        token: ${{ secrets.DEPLOY_TOKEN }}
+
+    - name: Download documentation artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: documentation
+        path: doc-build
+
+    - name: Create Cox_Kaplan directory
+      run: mkdir -p gh-pages/Cox_Kaplan
+
+    - name: Copy documentation
+      run: cp -r doc-build/* gh-pages/Cox_Kaplan/
+
+    - name: Commit and push
+      run: |
+        cd gh-pages
+        git config user.name "GitHub Actions"
+        git config user.email "actions@github.com"
+        git add Cox_Kaplan/
+        git commit -m "Update Cox_Kaplan documentation" || echo "Aucune modification à déployer"
+        git push
